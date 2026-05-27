@@ -1,0 +1,170 @@
+import time
+import sys
+
+# 텍스트 연출용 함수
+def typing_print(text, delay=0.03):
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    print()
+
+def game_start():
+    # 초기 체력 설정
+    player_hp = 100
+    teacher_hp = 100
+
+    print("=" * 60)
+    print("      🎮 김광기 과학교사의 역습 (The Teacher's Counterattack) 🎮      ")
+    print("=" * 60)
+    time.sleep(1)
+
+    # [인트로]
+    typing_print("\n[교실 안... 평화로운 과학 시간]")
+    typing_print("학생 (플레이어): \"선생님! 저 이번 방학 때 고등학교 생명과학2랑 미적분 기하까지 선행 싹 다 끝냈습니다!\"")
+    typing_print("학생 (플레이어): \"중학교 과학은 너무 시시해서 그런데, 엎드려 자거나 혼자 정석 풀어도 되나요?\"")
+    time.sleep(1)
+    typing_print("\n김광기 선생님: (안경을 스윽 밀어 올리며, 안경알이 하얗게 빛난다)")
+    typing_print("김광기 선생님: \"오... 고등 과정을 모두 마쳤단 말이지? 훌륭하구나.\"")
+    typing_print("김광기 선생님: \"그렇다면 이 김광기 선생님이 너의 그 '깊이 있는' 지식을 특별히 점검해 주마. 자, 분필을 잡아라.\"")
+    time.sleep(1.5)
+    
+    print("\n⚔️ [1페이즈: 워밍업 - 중학교 과학 과정] ⚔️")
+    print(f"현재 상태 -> 나의 HP: {player_hp} | 선생님 HP: {teacher_hp}")
+    print("-" * 50)
+
+    # 1페이즈 문제 데이터 (질문, 정답)
+    phase1_questions = [
+        ("인간의 비루한 육안이 가진 분해능의 한계를 극복하기 위해, 가시광선의 굴절 법칙을 교묘하게 조작하여 미시 세계의 광학적 해상도를 기하급수적으로 증폭시키는 이 위대한 광학 장비의 이름은 무엇이냐!", "현미경"),
+        ("스스로의 핵과 세포 소기관마저 무자비하게 폐기 처분하면서까지 내부 공간을 확보하고, 철(Fe) 이온을 품은 헤모글로빈으로 배 속을 가득 채워 체순환계 전체에 산소 분자를 택배 배달하는 이 원반형 운송 특화 세포는!", "적혈구"),
+        ("기저막이라는 단백질 융단 위에 빽빽하게 밀집 결합하여 개체의 최외곽 피부나 내장 기관의 내벽을 도배하듯 덮고 있으며, 물리적 방어망 형성뿐만 아니라 물질의 분비와 흡수라는 최전방 게이트키퍼 역할을 수행하는 이 세포 군단의 정체는 무엇이냐!", "상피세포")
+    ]
+
+    for q, ans in phase1_questions:
+        typing_print(f"\n김광기 선생님: \"{q}\"")
+        user_ans = input(">> 정답 입력: ").strip()
+
+        if user_ans == ans:
+            typing_print("✨ 정답이다! 선생님에게 대미지! ✨")
+            teacher_hp -= 34
+        else:
+            typing_print(f"❌ 틀렸다! (정답: {ans}) 지식의 파편에 얻어맞았습니다! ❌")
+            player_hp -= 35
+        
+        if teacher_hp <= 0 or player_hp <= 0:
+            break
+        print(f"현재 상태 -> 나의 HP: {player_hp} | 선생님 HP: {max(0, teacher_hp)}")
+
+    # 1페이즈 종료 판정 및 2페이즈 전환
+    if player_hp <= 0:
+        end_game(player_hp, teacher_hp)
+        return
+
+    # [2페이즈 전환 연출]
+    print("\n" + "="*50)
+    typing_print("학생: \"하핫! 이 정도 쯤이야 가뿐하죠!\"")
+    typing_print("김광기 선생님: (고개를 푹 숙인다. 이내 어깨가 들썩이며 괴기스러운 웃음소리가 새어 나온다)")
+    typing_print("김광기 선생님: \"크큭... 크하하하! 제법이구나. 하지만 고작 고등 과학 따위로 우주를 이해했다고 착각하지 마라.\"")
+    typing_print("김광기 선생님: \"진짜 '선행'이 무엇인지, 학문의 심연을 보여주마!\"")
+    print("="*50)
+    time.sleep(1.5)
+    print("\n🌌 [경고! 교실 칠판이 우주 공간으로 변이합니다!] 🌌")
+    print("🔥 [김광기 선생님이 '광기의 대학원생 모드'로 각성했습니다!] 🔥")
+    print("💡 (팁: 선생님의 질문에 들어갈 핵심 학술 키워드들이 문장에 반드시 포함되어야 합니다!)")
+    
+    teacher_hp = 100  # 선생님 체력 풀 보충
+    print(f"현재 상태 -> 나의 HP: {player_hp} | 선생님 HP: {teacher_hp} (BOSS)")
+    print("-" * 50)
+    time.sleep(1.5)
+
+    # 2페이즈 서술형 문제 데이터 (질문, 채점용 필수 키워드 리스트, 모범 답안 예시)
+    phase2_questions = [
+        (
+            "호모토피와 호몰로지를 묻겠다! 그 바탕이 되는 '위상공간'과 '사슬 복합체'의 엄밀한 대수적 정의와 호몰로지 군의 정의를 서술해 보아라!",
+            ["위상공간", "사슬 복합체", "몫군"],
+            "위상공간은 합집합과 유한교집합에 닫힌 공간이며, 사슬 복합체에서 커널을 이미지로 나눈 몫군이 호몰로지 군입니다."
+        ),
+        (
+            "ZFC 공리계 관점에서 '가산집합'과 '전단사 함수'를 명확히 규정하고, 칸토어의 대각선 논법을 통해 실수의 농도가 자연수보다 큼을 증명하는 논리를 서술하라!",
+            ["전단사", "가산", "모순"],
+            "자연수와 전단사 함수가 존재하는 가산 집합이라 가정하고 실수를 나열한 뒤, 대각선 논법으로 리스트에 없는 실수를 만들면 모순이 생깁니다."
+        ),
+        (
+            "괴델의 불완전성 정리의 메타수학적 정의와 제 1, 2정리가 시사하는 본질적 의미를 공리계와 논리를 섞어 서술하라!",
+            ["무모순", "완전", "결정 불가능"],
+            "일관된 공리계 내에는 참이지만 증명할 수 없는 결정 불가능한 명제가 존재하며, 체계는 스스로의 무모순성을 증명할 수 없어 완전하지 않습니다."
+        ),
+        (
+            "유진 위그너가 경탄한 '수학의 불가해한 유용성'이 플라톤의 이데아, 칸트의 물자체, 니체의 권력에의 의지 관점에서 어떻게 변화했는지 그 흐름을 논술하라!",
+            ["이데아", "물자체", "권력에의 의지"],
+            "플라톤은 이데아로 수학을 설명했으나 칸트는 물자체를 인식할 수 없다며 선을 그었고, 니체는 권력에의 의지가 만든 관점주의 허구라 비판했습니다."
+        )
+    ]
+
+    for i, (q, keywords, model_ans) in enumerate(phase2_questions, 1):
+        typing_print(f"\n김광기 선생님: [서술형 질문 {i}] \"{q}\"")
+        print(f"📢 [채점 기준] 다음 단어가 문장에 포함되어야 함: {', '.join(keywords)}")
+        
+        user_ans = input(">> 서술형 답안 작성 후 Enter:\n")
+        
+        # 키워드 채점 시스템 (모든 키워드가 포함되어야 정답)
+        is_correct = True
+        missing_keywords = []
+        for kw in keywords:
+            if kw not in user_ans:
+                is_correct = False
+                missing_keywords.append(kw)
+
+        if is_correct:
+            typing_print("\n💥 정밀 논증 성공! 카운터 어택! 선생님의 공리계에 치명적인 대미지! 💥")
+            teacher_hp -= 25
+        else:
+            typing_print(f"\n⚡ 콰과광!!! 논리력 부족! 필수 키워드 [{', '.join(missing_keywords)}] 누락! ⚡")
+            typing_print(f"💡 [선생님이 비웃으며 던진 모범답안]:\n   \"{model_ans}\"")
+            player_hp -= 35
+
+        if teacher_hp <= 0 or player_hp <= 0:
+            break
+        print(f"\n현재 상태 -> 나의 HP: {max(0, player_hp)} | 선생님 HP: {max(0, teacher_hp)}")
+        print("-" * 50)
+        time.sleep(1)
+
+    # 최종 엔딩 호출
+    end_game(player_hp, teacher_hp)
+
+def end_game(player_hp, teacher_hp):
+    print("\n" + "="*60)
+    typing_print("...전투 종료... 과연 그 결과는?!")
+    print("="*60 + "\n")
+    time.sleep(2)
+
+    # 학생 승리 엔딩
+    if teacher_hp <= 0 and player_hp > 0:
+        typing_print("김광기 선생님: (안경에 금이 가며 스르륵 무릎을 꿇는다...)")
+        time.sleep(1)
+        typing_print("김광기 선생님: \"크윽... 완벽하다. 나의 이데아적 논증과 대각선 논법마저 완벽하게 격파하다니...\"")
+        typing_print("김광기 선생님: \"중학생의 탈을 쓴 괴물 녀석... 네놈의 학문적 깊이는 이미 나를 뛰어넘었다.\"")
+        time.sleep(1)
+        typing_print("김광기 선생님: (부들부들 떨리는 손으로 교사 태블릿 PC를 꺼내 나이스(NEIS)를 켠다)")
+        typing_print("김광기 선생님: \"약속대로 상점을 주마... '수업 태도 우수 및 학업 성취도 극상'으로... '상점 1점'이다. 이제 엎드려 자도록.\"")
+        time.sleep(1.5)
+        print("\n🏆 [System] 승리! 우주의 진리를 깨닫고 '상점 1점'을 획득했습니다!")
+        print("🏆 [System] 이제 눈치 보지 않고 마음 편히 엎드려 잘 수 있습니다. (HAPPY ENDING)")
+
+    # 학생 패배 엔딩
+    else:
+        typing_print("김광기 선생님: (안경을 스윽 치켜올리며 차가운 눈빛으로 칠판을 등지고 선다)")
+        time.sleep(1)
+        typing_print("김광기 선생님: \"쯧쯧... 고작 그 정도의 얄팍한 선행 학습으로 학문의 심연을 논하려 했더냐!\"")
+        typing_print("김광기 선생님: \"어설픈 지식은 오만을 부르고, 오만은 멸망을 부르는 법!\"")
+        time.sleep(1)
+        typing_print("김광기 선생님: (포켓에서 빨간펜을 꺼내 들며 생활지도 장부를 편다)")
+        typing_print("김광기 선생님: \"건방진 수업 태도 및 교사 기만 행위로 '벌점 1점'을 부여한다.\"")
+        typing_print("김광기 선생님: \"그리고... 오늘 방과 후에 생물실로 따라와라. 대학원생의 삶이 어떤 것인지 똑똑히 채집해주마.\"")
+        time.sleep(1.5)
+        print("\n💀 [System] 패배... 벌점 1점을 받았습니다.")
+        print("💀 [System] 방과 후 김광기 선생님의 랩실(생물실) 노예로 강제 징집됩니다. (BAD ENDING)")
+
+# 게임 실행
+if __name__ == "__main__":
+    game_start()
